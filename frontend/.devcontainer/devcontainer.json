@@ -1,0 +1,19 @@
+{
+    "name": "Frontend",
+    "dockerComposeFile": [
+        "../../docker-compose.yml"
+    ],
+    "service": "frontend",
+    "workspaceFolder": "/home/node/frontend",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bradlc.vscode-tailwindcss",
+                "clinyong.vscode-css-modules",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "styled-components.vscode-styled-components"
+            ]
+        }
+    }
+}

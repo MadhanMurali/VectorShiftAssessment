@@ -1,0 +1,29 @@
+services:
+    redis:
+        container_name: redis
+        image: redis:8
+        ports:
+            - 6379:6379
+    backend:
+        container_name: backend
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: backend
+        ports:
+            - 8000:8000
+        volumes:
+            - ./backend:/home/appuser/backend
+        depends_on:
+            - redis
+    frontend:
+        container_name: frontend
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: frontend
+        ports:
+            - 3000:3000
+        volumes:
+            - ./frontend:/home/node/frontend
+            - /home/node/frontend/node_modules
