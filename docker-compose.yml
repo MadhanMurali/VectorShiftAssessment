@@ -27,4 +27,5 @@ services:
             - 3000:3000
         volumes:
             - ./frontend:/home/node/frontend
+            - ./management:/home/node/management
             - /home/node/frontend/node_modules
