@@ -4,6 +4,7 @@ FROM debian:bookworm-slim AS backend
 RUN groupadd --gid 1000 appuser && useradd --uid 1000 --gid appuser --shell /bin/bash --create-home appuser
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV REDIS_HOST=redis
 
 # DEPS [start]
 RUN apt-get -y update && \
